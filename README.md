@@ -26,16 +26,22 @@ for anyone to use.
 
 ## Fields
 
-| Field | Type | What it does |
-|---|---|---|
-| Firebase Collection | Text | Collection the document is written to. |
-| Firebase Document | Text | Id of the document. Leave empty to let Firestore generate one. |
-| Add event data | Checkbox | Saves the entire incoming event data into the document. |
-| Merge | Checkbox | Merges into the existing document instead of replacing it. |
-| Add timestamp | Checkbox | Stamps the document with the write time. |
-| Skip nil values | Checkbox | Leaves out fields with no value instead of writing empties. |
-| Custom Data | Table | Extra key/value pairs written into the document. |
-| Console Logging | Radio | Controls what the tag logs to the container console. |
+| Field | What it does |
+|---|---|
+| Collection | Where the document is saved. Accepts the path of a subcollection. |
+| Document ID | Empty creates a new document on every event. |
+| Save the event data | Copies every key of the event to the document. |
+| Keep the fields the document already has | Adds to the document instead of replacing it. |
+| Save the time | Writes the current time, in milliseconds, in `timestamp`. |
+| Leave out empty fields of the table | Skips the rows whose variable returns undefined or null. |
+| Fields | Your own fields. Use a dot to write inside an object, for example `customer.email`. They win over the event data. |
+| Console | When the tag writes to the log. |
+
+## Tests
+
+```
+node test/run.js
+```
 
 ## Requirements
 
